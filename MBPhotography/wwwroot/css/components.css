@@ -431,6 +431,43 @@
     text-decoration: underline;
 }
 
+.contact-socials {
+    display: grid;
+    gap: .55rem;
+    margin-bottom: 1.35rem;
+}
+
+.contact-socials a {
+    width: fit-content;
+    color: #456da9;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.contact-socials a:hover,
+.contact-socials a:focus-visible {
+    color: #294f8c;
+    text-decoration: underline;
+}
+
+.contact-socials__instagram {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+}
+
+.contact-socials__instagram svg {
+    width: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+}
+
+.contact-socials__instagram .contact-socials__icon-dot {
+    fill: currentColor;
+    stroke: none;
+}
+
 .about-preview__visual {
     position: relative;
     width: min(100%, 29rem);
