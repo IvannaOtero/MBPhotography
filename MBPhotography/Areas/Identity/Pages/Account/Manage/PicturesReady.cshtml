@@ -1,0 +1,31 @@
+@page
+@model MBPhotography.Areas.Identity.Pages.Account.Manage.PicturesReadyModel
+@{
+	ViewData["Title"] = "Pictures ready";
+	ViewData["ActivePage"] = "PicturesReady";
+}
+
+<h3>@ViewData["Title"]</h3>
+
+@if (!Model.ReadySessions.Any())
+{
+	<p>No session galleries are marked as ready yet.</p>
+}
+else
+{
+	<div class="row g-3">
+		@foreach (var session in Model.ReadySessions)
+		{
+			<div class="col-12">
+				<div class="card shadow-sm">
+					<div class="card-body">
+						<h5 class="card-title mb-1">@session.SessionTypeName</h5>
+						<p class="mb-1"><strong>Date:</strong> @session.AppointmentDate.ToString("MMM dd, yyyy")</p>
+						<p class="mb-1"><strong>Package:</strong> @session.PackageName</p>
+						<p class="mb-0"><strong>Location:</strong> @session.Location</p>
+					</div>
+				</div>
+			</div>
+		}
+	</div>
+}

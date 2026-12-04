@@ -1,0 +1,84 @@
+@{
+	Layout = "/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+	.manage-account {
+		max-width: 1080px;
+		margin: 0 auto;
+	}
+
+	.manage-account .nav-pills .nav-link {
+		color: #9fb9df;
+		border-radius: .6rem;
+		font-weight: 500;
+	}
+
+	.manage-account .nav-pills .nav-link:hover,
+	.manage-account .nav-pills .nav-link:focus-visible {
+		color: #cfe3ff;
+		background-color: rgba(179, 200, 230, .18);
+	}
+
+	.manage-account .nav-pills .nav-link.active {
+		color: #e8f2ff;
+		background-color: #9fb9df;
+	}
+
+	.manage-account .btn,
+	.manage-account .btn-primary,
+	.manage-account .btn-secondary,
+	.manage-account .btn-success,
+	.manage-account .btn-danger,
+	.manage-account .btn-warning,
+	.manage-account .btn-info,
+	.manage-account .btn-dark,
+	.manage-account .btn-light,
+	.manage-account .btn-outline-primary,
+	.manage-account .btn-outline-secondary,
+	.manage-account .btn-outline-success,
+	.manage-account .btn-outline-danger,
+	.manage-account .btn-outline-warning,
+	.manage-account .btn-outline-info,
+	.manage-account .btn-outline-dark,
+	.manage-account .btn-outline-light {
+		background-color: #9fb9df;
+		border-color: #9fb9df;
+		color: #fff;
+		margin: .45rem;
+	}
+
+	.manage-account .btn:hover,
+	.manage-account .btn:focus,
+	.manage-account .btn:active,
+	.manage-account .btn.active {
+		background-color: #8ca9d4;
+		border-color: #8ca9d4;
+		color: #fff;
+	}
+
+	.manage-account__content {
+		padding-left: clamp(2.2rem, 6vw, 6rem);
+	}
+</style>
+
+<div class="manage-account">
+	<h2>Manage your account</h2>
+
+	<div>
+	<h4>Change your account settings</h4>
+	<hr />
+	<div class="row">
+		<div class="col-md-3">
+			<partial name="_ManageNav" />
+		</div>
+		<div class="col-md-9 manage-account__content">
+			@RenderBody()
+		</div>
+	</div>
+</div>
+</div>
+
+@section Scripts {
+	@await RenderSectionAsync("Scripts", required: false)
+}

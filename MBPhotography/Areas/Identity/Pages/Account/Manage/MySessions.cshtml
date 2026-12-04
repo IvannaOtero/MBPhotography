@@ -1,0 +1,52 @@
+@page
+@model MBPhotography.Areas.Identity.Pages.Account.Manage.MySessionsModel
+@{
+	ViewData["Title"] = "My sessions";
+	ViewData["ActivePage"] = "MySessions";
+}
+
+<h3>@ViewData["Title"]</h3>
+
+@if (!Model.Sessions.Any())
+{
+	<p>You do not have any scheduled photo sessions yet.</p>
+}
+else
+{
+	<div class="table-responsive">
+		<table class="table table-striped align-middle">
+			<thead>
+				<tr>
+					<th>Date</th>
+					<th>Time</th>
+					<th>Session</th>
+					<th>Package</th>
+					<th>Location</th>
+					<th>Status</th>
+				</tr>
+			</thead>
+			<tbody>
+				@foreach (var session in Model.Sessions)
+				{
+					<tr>
+						<td>@session.AppointmentDate.ToString("MMM dd, yyyy")</td>
+						<td>
+							@if (session.StartTime.HasValue)
+							{
+								@session.StartTime.Value.ToString(@"hh\:mm")
+							}
+							else
+							{
+								<span>-</span>
+							}
+						</td>
+						<td>@session.SessionTypeName</td>
+						<td>@session.PackageName</td>
+						<td>@session.Location</td>
+						<td>@session.Status</td>
+					</tr>
+				}
+			</tbody>
+		</table>
+	</div>
+}

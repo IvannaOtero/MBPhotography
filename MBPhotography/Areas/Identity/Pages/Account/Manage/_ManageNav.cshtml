@@ -1,0 +1,14 @@
+@{
+	string IsActive(string pageName) => string.Equals(ViewData["ActivePage"]?.ToString(), pageName, StringComparison.OrdinalIgnoreCase) ? "active" : string.Empty;
+}
+
+<ul class="nav nav-pills flex-column">
+	<li class="nav-item"><a class="nav-link @IsActive("Index")" asp-page="./Index">Profile</a></li>
+	<li class="nav-item"><a class="nav-link @IsActive("Email")" asp-page="./Email">Email</a></li>
+	<li class="nav-item"><a class="nav-link @IsActive("ChangePassword")" asp-page="./ChangePassword">Password</a></li>
+	<li class="nav-item"><a class="nav-link @IsActive("ExternalLogins")" asp-page="./ExternalLogins">External logins</a></li>
+	<li class="nav-item"><a class="nav-link @IsActive("TwoFactorAuthentication")" asp-page="./TwoFactorAuthentication">Two-factor authentication</a></li>
+	<li class="nav-item"><a class="nav-link @IsActive("PersonalData")" asp-page="./PersonalData">Personal data</a></li>
+	<li class="nav-item"><a class="nav-link @IsActive("MySessions")" asp-page="./MySessions">My sessions</a></li>
+	<li class="nav-item"><a class="nav-link @IsActive("PicturesReady")" asp-page="./PicturesReady">Pictures ready</a></li>
+</ul>
