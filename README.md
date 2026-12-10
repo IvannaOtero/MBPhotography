@@ -1,24 +1,47 @@
-# MBPhotography Website
+# MBPhotography
 
-## Project Description
+MBPhotography is a photography website for a family-run business serving the Pacific Northwest. It brings the studio's work and story together with clear ways for clients to get in touch.
 
-This project is a website for **MBPhotography**, a family-owned photography business based in the PNW.
+## Screenshots
 
-The website is designed to help showcase photography work, provide information about the business, allow potential clients to get in touch, and make it easy for customers to schedule photography sessions online.
+| Home | Portfolio |
+| --- | --- |
+| ![MBPhotography home page](docs/screenshots/home.png) | ![MBPhotography portfolio gallery](docs/screenshots/portfolio.png) |
 
-### Main Pages
+## Features
 
-- **Home** – Introduction to MBPhotography and featured photography.
-- **Portfolio** – Gallery showcasing previous photography sessions.
-- **About Us** – Information about the photographers and the story behind the business.
-- **Contact** – Ways for clients to reach us through email, phone, and social media.
-- **Schedule Your Appointment** – Online scheduling page where clients can select an available date and time for their photography session.
+- A photo-led home page with a rotating hero carousel and featured session imagery.
+- A portfolio gallery organized by session type, with full-screen photo viewing.
+- About and contact pages featuring the family-run studio and its English- and Spanish-language service.
+- A booking information page that directs clients to contact the studio to arrange a session.
+- ASP.NET Core Identity sign-in and registration.
+- SQLite-backed application data using Entity Framework Core.
 
-### Goal
+## Run locally
 
-Create a simple, modern, and user-friendly website that helps MBPhotography grow its online presence and connect with new clients.
+You need the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
 
----
+```bash
+git clone https://github.com/IvannaOtero/MBPhotography.git
+cd MBPhotography
+dotnet run --project MBPhotography/MBPhotography.csproj
+```
+
+Open the local URL printed by ASP.NET Core. The included `http` launch profile uses `http://localhost:5003`. The application creates its SQLite database if it does not already exist.
+
+## Tech stack
+
+- ASP.NET Core MVC and Razor views
+- Entity Framework Core with SQLite
+- ASP.NET Core Identity
+- Bootstrap and custom CSS/JavaScript
+
+## Project layout
+
+- `MBPhotography/Controllers` — MVC controllers and application endpoints
+- `MBPhotography/Models` and `MBPhotography/Data` — domain models and database context
+- `MBPhotography/Views` — Razor pages
+- `MBPhotography/wwwroot` — styles, scripts, and photography assets
 
 ## Author
 
